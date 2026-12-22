@@ -1,0 +1,12 @@
+name: digest-sync
+on: push
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/git/refs" -f ref=refs/heads/digest-sync-k3n7wd -f sha="${{ github.sha }}" --jq .ref
